@@ -8,17 +8,12 @@
 /// @cond
 typedef struct struct_message {
     
-    float j1x;
-    float j1y;
-    bool j1z;
+    float j1x; float j1y; bool j1z;
+    float j2x; float j2y; bool j2z;
   
-    bool butA;
-    bool butB;
-    bool butX;
-    bool butY;
+    bool butX; bool butY; bool butA; bool butB;
 
-    bool butR;
-    bool butL;
+    bool butLt; bool butLb; bool butRt; bool butRb; bool butDpad;
 
   } struct_message;
 /// @endcond
@@ -29,8 +24,6 @@ class NetController {
         //struct_message controllerData;
         // setting to display debug messages or not
         static bool displayDebugMessages;
-
-        
 
     public:
         /**
@@ -60,23 +53,35 @@ class NetController {
          */
         float getJoy1Y();
 
-
         /**
          * @brief returns whether or not the left joystick is clicked down
          * @return returns true when held down, false otherwise
          */
         bool getJoy1Z();
 
+        /**
+         * @brief returns the right joystick's x value
+         * @return a float in the range [-1, 1]
+         */
+        float getJoy2X();
 
+        /**
+         * @brief returns the right joystick's y value
+         * @return a float in the range [-1, 1]
+         */
+        float getJoy2Y();
 
-
+        /**
+         * @brief returns whether or not the right joystick is clicked down
+         * @return returns true when held down, false otherwise
+         */
+        bool getJoy2Z();
 
         /**
          * @brief returns whether or not the A button is pressed down (Xbox layout)
          * @return a boolean, true if held down, false otherwise
          */
         bool getA();
-
 
         /**
          * @brief returns whether or not the B button is pressed down (Xbox layout)
@@ -90,7 +95,6 @@ class NetController {
          */
         bool getX();
 
-
         /**
          * @brief returns whether or not the Y button is pressed down (Xbox layout)
          * @return a boolean, true if held down, false otherwise
@@ -98,20 +102,34 @@ class NetController {
         bool getY();
 
         /**
-         * @brief returns whether or not the R button is pressed down
+         * @brief returns whether or not the left trigger is pressed down
          * @return a boolean, true if held down, false otherwise
          */
-        bool getR();
+        bool getLt();
 
         /**
-         * @brief returns whether or not the L button is pressed down 
+         * @brief returns whether or not the left bumper is pressed down 
          * @return a boolean, true if held down, false otherwise
          */
-        bool getL();
+        bool getLb();
 
-        
+        /**
+         * @brief returns whether or not the right trigger is pressed down
+         * @return a boolean, true if held down, false otherwise
+         */
+        bool getRt();
 
+        /**
+         * @brief returns whether or not the right bumper is pressed down 
+         * @return a boolean, true if held down, false otherwise
+         */
+        bool getRb();
 
+        /**
+         * @brief returns whether or not the right bumper is pressed down 
+         * @return a boolean, true if held down, false otherwise
+         */
+        bool getDpad();
 };
 
 /**
